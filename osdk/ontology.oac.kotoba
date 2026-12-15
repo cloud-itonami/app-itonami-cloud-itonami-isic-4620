@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4620
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.agriwholesaleisic4620.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4620")
+  (:iri-base "https://itonami.cloud/ns/agri-wholesale-isic-4620#")
+
+  (class :agri-wholesale-isic-4620/AgriOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:agri-wholesale-isic-4620/DomainGovernedArtifact])
+    (:primary-key :agri-wholesale-isic-4620/entityId)
+    (:required [:agri-wholesale-isic-4620/entityId :agri-wholesale-isic-4620/orderCode :agri-wholesale-isic-4620/commodityCategory :agri-wholesale-isic-4620/quantityKg :agri-wholesale-isic-4620/unitPriceYen :agri-wholesale-isic-4620/orderDate :agri-wholesale-isic-4620/isLiveAnimal])
+    (:invariant "An AgriOrder must transition through pending → verified → dispatched → settled; no order may skip the verified stage or be settled without a")
+    (:meaning "governor"))
+
+  (class :agri-wholesale-isic-4620/Counterparty
+    (:extends [:kotoba/Resource])
+    (:implements [:agri-wholesale-isic-4620/DomainGovernedArtifact])
+    (:primary-key :agri-wholesale-isic-4620/entityId)
+    (:required [:agri-wholesale-isic-4620/entityId :agri-wholesale-isic-4620/legalName :agri-wholesale-isic-4620/jurisdictionCode :agri-wholesale-isic-4620/creditScore :agri-wholesale-isic-4620/sanctionsCleared :agri-wholesale-isic-4620/biosecurityCertified :agri-wholesale-isic-4620/registrationDate])
+    (:invariant "No DeliveryDispatch may be created for an AgriOrder where isLiveAnimal is true unless a BiosecurityCheck with checkType 'animal-health' and")
+    (:meaning "invariant"))
+
+  (class :agri-wholesale-isic-4620/BiosecurityCheck
+    (:extends [:kotoba/Resource])
+    (:implements [:agri-wholesale-isic-4620/DomainGovernedArtifact])
+    (:primary-key :agri-wholesale-isic-4620/entityId)
+    (:required [:agri-wholesale-isic-4620/entityId :agri-wholesale-isic-4620/checkType :agri-wholesale-isic-4620/certificateId :agri-wholesale-isic-4620/issuingAuthority :agri-wholesale-isic-4620/issuedAt :agri-wholesale-isic-4620/expiresAt :agri-wholesale-isic-4620/isCompliant])
+    (:invariant "An AgriOrder cannot be verified unless the linked Counterparty has sanctionsCleared equal to true and biosecurityCertified equal to true.")
+    (:meaning "precondition"))
+
+  (class :agri-wholesale-isic-4620/DeliveryDispatch
+    (:extends [:kotoba/Resource])
+    (:implements [:agri-wholesale-isic-4620/DomainGovernedArtifact])
+    (:primary-key :agri-wholesale-isic-4620/entityId)
+    (:required [:agri-wholesale-isic-4620/entityId :agri-wholesale-isic-4620/trackingNumber :agri-wholesale-isic-4620/originWarehouse :agri-wholesale-isic-4620/destinationAddress :agri-wholesale-isic-4620/dispatchedAt :agri-wholesale-isic-4620/estimatedArrival :agri-wholesale-isic-4620/isColdChain])
+    (:invariant "A Counterparty linked to a RegulatoryJurisdiction with requiresPhytosanitary true must have at least one BiosecurityCheck of type 'phytosani")
+    (:meaning "governor"))
+
+  (class :agri-wholesale-isic-4620/InvoiceSettlement
+    (:extends [:kotoba/Resource])
+    (:implements [:agri-wholesale-isic-4620/DomainGovernedArtifact])
+    (:primary-key :agri-wholesale-isic-4620/entityId)
+    (:required [:agri-wholesale-isic-4620/entityId :agri-wholesale-isic-4620/invoiceNumber :agri-wholesale-isic-4620/totalAmountYen :agri-wholesale-isic-4620/paymentTermsDays :agri-wholesale-isic-4620/issuedAt :agri-wholesale-isic-4620/settledAt :agri-wholesale-isic-4620/isFullyPaid])
+    (:invariant "An InvoiceSettlement with isFullyPaid false must have settledAt equal to null; once settledAt is set, isFullyPaid must be true.")
+    (:meaning "invariant"))
+
+  (class :agri-wholesale-isic-4620/RegulatoryJurisdiction
+    (:extends [:kotoba/Resource])
+    (:implements [:agri-wholesale-isic-4620/DomainGovernedArtifact])
+    (:primary-key :agri-wholesale-isic-4620/entityId)
+    (:required [:agri-wholesale-isic-4620/entityId :agri-wholesale-isic-4620/countryCode :agri-wholesale-isic-4620/regionName :agri-wholesale-isic-4620/requiresPhytosanitary :agri-wholesale-isic-4620/requiresAnimalHealth :agri-wholesale-isic-4620/sanctionsListActive :agri-wholesale-isic-4620/lastUpdated])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A jurisdictional profile defining applicable biosecurity, sanctions, and trade regulations for a country or region."))
+
+  (relation :agri-wholesale-isic-4620/orderHasCounterparty
+    (:from :agri-wholesale-isic-4620/AgriOrder)
+    (:to :agri-wholesale-isic-4620/Counterparty)
+    (:foreign-key :agri-wholesale-isic-4620/entityId))
+
+  (relation :agri-wholesale-isic-4620/orderRequiresBiosecurityCheck
+    (:from :agri-wholesale-isic-4620/AgriOrder)
+    (:to :agri-wholesale-isic-4620/BiosecurityCheck)
+    (:foreign-key :agri-wholesale-isic-4620/entityId))
+
+  (relation :agri-wholesale-isic-4620/orderDispatchedVia
+    (:from :agri-wholesale-isic-4620/AgriOrder)
+    (:to :agri-wholesale-isic-4620/DeliveryDispatch)
+    (:foreign-key :agri-wholesale-isic-4620/entityId))
+
+  (relation :agri-wholesale-isic-4620/orderSettledByInvoice
+    (:from :agri-wholesale-isic-4620/AgriOrder)
+    (:to :agri-wholesale-isic-4620/InvoiceSettlement)
+    (:foreign-key :agri-wholesale-isic-4620/entityId))
+
+  (relation :agri-wholesale-isic-4620/counterpartySubjectToJurisdiction
+    (:from :agri-wholesale-isic-4620/Counterparty)
+    (:to :agri-wholesale-isic-4620/RegulatoryJurisdiction)
+    (:foreign-key :agri-wholesale-isic-4620/entityId))
+
+  (action :agri-wholesale-isic-4620/register-agri-order
+    (:target :agri-wholesale-isic-4620/AgriOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new agricultural order record with commodity details, quantity, pricing, and counterparty linkage."))
+
+  (action :agri-wholesale-isic-4620/verify-biosecurity-compliance
+    (:target :agri-wholesale-isic-4620/BiosecurityCheck)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a phytosanitary or animal-health verification result against an order and update compliance status."))
+
+  (action :agri-wholesale-isic-4620/dispatch-delivery
+    (:target :agri-wholesale-isic-4620/DeliveryDispatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a shipment dispatch for an approved order, assigning carrier tracking and warehouse origin."))
+
+  (action :agri-wholesale-isic-4620/settle-invoice
+    (:target :agri-wholesale-isic-4620/InvoiceSettlement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issue or reconcile an invoice settlement for a completed order, recording payment status."))
+
+  (action :agri-wholesale-isic-4620/screen-counterparty-sanctions
+    (:target :agri-wholesale-isic-4620/Counterparty)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run sanctions screening against a counterparty record and update the sanctionsCleared flag."))
+
+)
