@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-462-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic4620",
+  "ontologySha256": "a2ac204a72b680a6e2a9401b8f4279467eac7bc19413a8c4e36ca0f0b4b7babc",
+  "ontologyMetadataSha256": "2b1dd18073c8213b568defb7aae92d86e30a5d3bd40db520ce953d6a33f5b834",
+  "sdkTreeSha256": "a56dab110569972841c1898432b4e69a3dd5258e69e8cffd35b454c66489a809",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "4979d712afcc7cc7c5c6549a51517a4af0eb6ed91b4da404591a4be8f81c4d0d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "43373c1d5bc3b8f3611f0fe4c9e7e9135f8c06dde00f841b3ea2f1ee9b07f796"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "1f869813eca7e88e85fbab750fc5df1956a9c7b2fec774bc82eb40c5f33cc9a8"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchDelivery.ts",
+      "sha256": "55861ae38ed2d253455d1e6d615af651aa37bf7ec8e3eb35e4b68c01863b22bd"
+    },
+    {
+      "path": "sdk/ontology/actions/registerAgriOrder.ts",
+      "sha256": "96cd2282ac1cc14e7f217cce11c63f7b362270408c4a3f3d3d36b7cfb5ec934d"
+    },
+    {
+      "path": "sdk/ontology/actions/screenCounterpartySanctions.ts",
+      "sha256": "d18dbc1dbee9a917bfe6d4669ace9e0f9e74b54cecda9ed320422c8f79c4a5ad"
+    },
+    {
+      "path": "sdk/ontology/actions/settleInvoice.ts",
+      "sha256": "eebb2d08aa30257279e0ed5435810ac60d8a4f50fec896379cbd348d5bc0c099"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyBiosecurityCompliance.ts",
+      "sha256": "0e8134941cc6390c9b8b009e71dc7dada8c6ea475bd31edb822a76e81ca14c5c"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "f7d24ec94e2330c71c9a8d1f6060b421cc3f99a8fe48469247477f027f1f812c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "800ef740e78a4eed67dab93599a54d6bd7724053a8d4558bc5f29ad83dbc4290"
+    },
+    {
+      "path": "sdk/ontology/objects/AgriOrder.ts",
+      "sha256": "f1cef0ba43d42855340edd9d3d8ac15ce880a54fd64100d32a5ee7206e5453ea"
+    },
+    {
+      "path": "sdk/ontology/objects/BiosecurityCheck.ts",
+      "sha256": "cb58a673e77fa2dab19b037af516cdf398d0fdddd753a0df4f15018917a82c8e"
+    },
+    {
+      "path": "sdk/ontology/objects/Counterparty.ts",
+      "sha256": "8bd3c55089dd208f5402def2f51c5bca1ef24cff66b171bbb53f5876a7816eac"
+    },
+    {
+      "path": "sdk/ontology/objects/DeliveryDispatch.ts",
+      "sha256": "098f0d6735a7ca6ba2eec88aad1c0f6c7207ec18947a3bc0346d27a657bb9367"
+    },
+    {
+      "path": "sdk/ontology/objects/InvoiceSettlement.ts",
+      "sha256": "2ec1c055b0c307b876e20fec14b9256408b86943f146fe71c7ea1ff921df9e4d"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryJurisdiction.ts",
+      "sha256": "5b9577db952d7c4800a9757290c081831ca2f53b4535cdb386141bf5c226d6b4"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
