@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Counterparty } from './Counterparty.js';
-import type { BiosecurityCheck } from './BiosecurityCheck.js';
-import type { DeliveryDispatch } from './DeliveryDispatch.js';
-import type { InvoiceSettlement } from './InvoiceSettlement.js';
+import type { Isic4620SchemeEntry } from './Isic4620SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,36 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AgriOrder {
+export namespace Isic4620Receipt {
   export type PropertyKeys =
-    | 'commodityCategory'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isLiveAnimal'
-    | 'orderCode'
-    | 'orderDate'
-    | 'quantityKg'
-    | 'unitPriceYen'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly biosecurityChecks: BiosecurityCheck.ObjectSet;
-    readonly counterparty: Counterparty.ObjectSet;
-    readonly dispatches: DeliveryDispatch.ObjectSet;
-    readonly settlements: InvoiceSettlement.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4620SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommodityCategory'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commodityCategory: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +58,6 @@ export namespace AgriOrder {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,33 +70,39 @@ export namespace AgriOrder {
     /**
      *   property status: active
      *
-     *   display name: 'IsLiveAnimal'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isLiveAnimal: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderCode'
+     *   display name: 'ReceiptId'
      */
-    readonly orderCode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OrderDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly orderDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuantityKg'
+     *   display name: 'RootCid'
      */
-    readonly quantityKg: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitPriceYen'
+     *   display name: 'SchemeEntryId'
      */
-    readonly unitPriceYen: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -120,38 +115,44 @@ export namespace AgriOrder {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AgriOrder, AgriOrder.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4620Receipt, Isic4620Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AgriOrder.Props = keyof AgriOrder.Props,
-  > = $Osdk.Instance<AgriOrder, OPTIONS, K>;
+    K extends keyof Isic4620Receipt.Props = keyof Isic4620Receipt.Props,
+  > = $Osdk.Instance<Isic4620Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AgriOrder.Props = keyof AgriOrder.Props,
+    K extends keyof Isic4620Receipt.Props = keyof Isic4620Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AgriOrder extends $ObjectTypeDefinition {
+export interface Isic4620Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AgriOrder';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4620Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AgriOrder.ObjectSet;
-    props: AgriOrder.Props;
-    linksType: AgriOrder.Links;
-    strictProps: AgriOrder.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'AgriOrder';
-    description: 'An incoming wholesale order for grain, feed, seed, fibre, or live-animal consignments.';
-    displayName: 'Agricultural Order';
+    objectSet: Isic4620Receipt.ObjectSet;
+    props: Isic4620Receipt.Props;
+    linksType: Isic4620Receipt.Links;
+    strictProps: Isic4620Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4620Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4620.';
+    displayName: 'ISIC-4620 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,27 +160,24 @@ export interface AgriOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      biosecurityChecks: $ObjectMetadata.Link<BiosecurityCheck, true>;
-      counterparty: $ObjectMetadata.Link<Counterparty, true>;
-      dispatches: $ObjectMetadata.Link<DeliveryDispatch, true>;
-      settlements: $ObjectMetadata.Link<InvoiceSettlement, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic4620SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CommodityCategory'
+       *   display name: 'CanonicalTargetId'
        */
-      commodityCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,12 +193,6 @@ export interface AgriOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -213,33 +205,39 @@ export interface AgriOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsLiveAnimal'
+       *   display name: 'OntologyVerificationState'
        */
-      isLiveAnimal: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderCode'
+       *   display name: 'ReceiptId'
        */
-      orderCode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      orderDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuantityKg'
+       *   display name: 'RootCid'
        */
-      quantityKg: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitPriceYen'
+       *   display name: 'SchemeEntryId'
        */
-      unitPriceYen: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -252,22 +250,28 @@ export interface AgriOrder extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.AgriOrder';
+    rid: 'ri.Isic4620Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AgriOrder = {
+export const Isic4620Receipt = {
   type: 'object',
-  apiName: 'AgriOrder',
+  apiName: 'Isic4620Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AgriOrder',
+    rid: 'ri.Isic4620Receipt',
   },
-} satisfies AgriOrder & { internalDoNotUseMetadata: { rid: string } } as AgriOrder;
+} satisfies Isic4620Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4620Receipt;
