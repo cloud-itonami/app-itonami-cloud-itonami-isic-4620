@@ -1,22 +1,16 @@
-export {
-  dispatchDelivery,
-  registerAgriOrder,
-  screenCounterpartySanctions,
-  settleInvoice,
-  verifyBiosecurityCompliance,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AgriOrder,
-  BiosecurityCheck,
-  Counterparty,
-  DeliveryDispatch,
-  InvoiceSettlement,
-  RegulatoryJurisdiction,
+  RepositoryAnchor,
+  Isic4620ConceptNode,
+  Isic4620CrosswalkEdge,
+  Isic4620Receipt,
+  Isic4620SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
